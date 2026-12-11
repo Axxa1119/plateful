@@ -1,0 +1,356 @@
+<meta charset="utf-8">
+<title>Plateful Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap">
+<style>
+/* Layout: Olipop-style storefront — split hero, flavour row that flips to posters, Why band, two-up offers, quote field, footer.
+   Single-look brand page (deliberately not theme-switched): Plateful style guide only. */
+:root{
+  --orange:#F17A25; --yellow:#FED047; --teal:#7CCFC4; --magenta:#E0337E;
+  --cocoa:#593D21; --kraft:#D2BDA6; --cream:#FFF6EA; --panel:#FFEBDA;
+  --display:'Jost',system-ui,sans-serif; --sticker:'Bagel Fat One','Jost',system-ui,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gutR:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--cocoa);font-family:var(--display);font-size:17px;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutR)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 18px/1 var(--display);padding:17px 30px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.btn-big{font-size:24px;padding:24px 44px;box-shadow:0 8px 0 rgba(89,61,33,.22)}
+.btn-cream{background:var(--cream);color:var(--cocoa)}
+.btn-cocoa{background:var(--cocoa);color:var(--cream)}
+.btn-line{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+
+/* promo + nav */
+.promo{background:var(--magenta);color:var(--cream);text-align:center;font-weight:600;font-size:15px;padding:9px var(--gutR) 9px var(--gut)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cream);border-bottom:1px solid #f0dcc6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cream)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-weight:600;font-size:17px}
+.nav ul a{text-decoration:none}
+.nav .logo{height:34px;width:auto}
+.nav .right{display:flex;justify-content:flex-end;align-items:center;gap:22px;font-weight:600}
+.nav .right .btn{padding:12px 22px;font-size:16px;background:var(--orange);color:var(--cream)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.hero-copy{background:var(--orange);color:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px 48px}
+.hero-copy .kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;background:var(--cream);color:var(--orange);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-weight:800;font-size:clamp(48px,6.2vw,92px);line-height:.98;letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance}
+.hero p{font-size:21px;max-width:30ch;margin:0 0 30px}
+.hero .ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero-art{background:#FED047;position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center}
+.hero-vid{width:118%;max-width:none;height:auto;display:block}
+.hero-art .ground{position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--yellow);border-top-left-radius:50% 40px;border-top-right-radius:50% 40px}
+.hero-art .tub{position:absolute;left:8%;bottom:12%;width:58%;animation:drop 1s cubic-bezier(.3,1.4,.5,1) .2s both, float 5s ease-in-out 1.4s infinite}
+.hero-art .pouch{position:absolute;right:4%;bottom:13%;width:46%;transform-origin:50% 100%;animation:pop .9s cubic-bezier(.3,1.5,.5,1) .7s both}
+.hero-art .heat{position:absolute;left:52%;bottom:9%;width:15%;transform:rotate(-12deg);animation:slide .8s ease-out 1.1s both}
+.hero-art .burst{position:absolute;right:6%;top:7%;width:24%;animation:spin-in 1s cubic-bezier(.3,1.5,.5,1) 1.3s both}
+.hero-art .tw{position:absolute;width:56px;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-120%) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.2) rotate(14deg);opacity:0}to{transform:rotate(4deg);opacity:1}}
+@keyframes slide{from{transform:translateX(60px) rotate(10deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+@keyframes spin-in{from{transform:rotate(-200deg) scale(0)}to{transform:rotate(8deg) scale(1)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes twinkle{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
+
+/* section heads */
+.head{text-align:center;padding:84px 0 12px}
+.head h2{font-weight:800;font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.head p{margin:0;font-size:19px}
+
+/* flavour row */
+.flavours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:36px 0 96px}
+.fl{text-align:center;text-decoration:none;color:inherit}
+.fl .stage{position:relative;aspect-ratio:4/4.4;border-radius:28px;overflow:hidden;background:var(--cream)}
+.fl .plain,.fl .poster{position:absolute;inset:0;transition:opacity .45s ease, transform .55s cubic-bezier(.3,1.3,.5,1)}
+.fl .plain{display:flex;align-items:center;justify-content:center;padding:6%}
+.fl .plain img{width:80%;filter:drop-shadow(0 10px 14px rgba(89,61,33,.08))}
+.fl .poster{opacity:0;transform:scale(.94);background:var(--c);display:flex;align-items:flex-end;justify-content:center}
+.fl .poster .strip{position:absolute;left:0;right:0;bottom:0;height:24%;background-size:120px 120px}
+.fl .poster img{position:relative;width:74%;margin:0 0 17% 6%;transform:rotate(-4deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.22))}
+.fl .poster .tag{position:absolute;z-index:3;top:7%;left:7%;font-family:var(--sticker);font-size:clamp(20px,2.2vw,30px);line-height:.95;color:var(--cocoa);background:var(--yellow);width:30%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);text-align:center}
+.fl .poster .tag small{font-family:var(--display);font-weight:700;font-size:.48em;letter-spacing:.04em}
+.fl .poster .add{position:absolute;left:7%;right:7%;bottom:6%;z-index:2;background:var(--cocoa);color:var(--cream);font-weight:700;border-radius:999px;padding:12px;text-align:center;font-size:17px}
+.fl.on .plain,.fl:hover .plain,.fl:focus-visible .plain{opacity:0;transform:scale(1.04)}
+.fl.on .poster,.fl:hover .poster,.fl:focus-visible .poster{opacity:1;transform:none}
+.fl .meta{margin-top:16px;font-size:16px}
+.fl .meta b{display:block;font-size:22px;font-weight:700}
+
+/* why */
+.why{background:var(--yellow);overflow:hidden}
+.why .head{padding-top:80px}
+.why .head p{max-width:640px;margin:0 auto 26px;font-size:20px}
+.facts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.fact{background:var(--cream);border-radius:22px;padding:14px 22px;text-align:center;min-width:150px}
+.fact b{display:block;font-family:var(--sticker);font-weight:400;font-size:38px;line-height:1;color:var(--orange)}
+.fact span{font-weight:600;font-size:15px}
+.lineup{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:40px;height:clamp(220px,28vw,400px)}
+.lineup img{width:22%;max-width:none;margin:0 -1.5%;position:relative;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.lineup img:nth-child(odd){transform:rotate(-3deg)}
+.lineup img:nth-child(even){transform:rotate(3deg) translateY(-12px)}
+.lineup img:hover{transform:translateY(-26px) rotate(0)}
+.lineup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:url(a/04-checker-orange-teal.svg) 0 0/90px 90px;z-index:2}
+
+/* two-up */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:90px 0 100px}
+.offer{text-align:center}
+.offer .pic{border-radius:30px;aspect-ratio:5/4;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.offer .pic .badge{position:absolute;top:22px;right:22px;width:130px;aspect-ratio:1;border-radius:50%;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--sticker);font-size:42px;line-height:.9;transform:rotate(9deg);color:var(--cocoa)}
+.offer .pic .badge small{font-family:var(--display);font-weight:700;font-size:15px}
+.offer h3{font-weight:800;font-size:38px;margin:26px 0 6px}
+.offer p{max-width:42ch;margin:0 auto 22px;font-size:18px}
+.kitpic{background:#FFF3E2;box-shadow:inset 0 0 0 3px var(--orange)}
+.kitpic video{width:100%;height:100%;object-fit:cover;display:block}
+.refpic{background:var(--magenta)}
+.deck4{position:absolute;inset:0}
+.deck4 img{position:absolute;width:40%;top:23%;left:calc(9% + var(--i)*14%);transform:translateX(160%) rotate(8deg);opacity:0;filter:drop-shadow(-10px 12px 14px rgba(60,10,30,.28));z-index:calc(var(--i) + 1)}
+.deck4.go img{animation:dealin .7s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*.45s) both}
+@keyframes dealin{from{transform:translateX(160%) rotate(8deg);opacity:0}to{transform:rotate(calc(var(--i)*2deg - 3deg));opacity:1}}
+
+/* quote */
+.quote{background:var(--teal);position:relative;overflow:hidden;text-align:center;padding:120px 0}
+.quote .say{font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1.08;max-width:22ch;margin:0 auto;text-wrap:balance;letter-spacing:-.01em;transition:opacity .5s}
+.quote .dots{display:flex;gap:10px;justify-content:center;margin-top:36px}
+.quote .dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--cocoa);background:transparent;padding:0;cursor:pointer}
+.quote .dots button[aria-current="true"]{background:var(--cocoa);width:34px;border-radius:999px}
+.quote .s{position:absolute;width:var(--w,70px);animation:bob 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+
+/* footer */
+.foot{background:var(--cocoa);color:var(--cream);position:relative;padding:110px 0 36px}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:60px;background:var(--teal);border-bottom-left-radius:50% 60px;border-bottom-right-radius:50% 60px}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot h4{font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.05;margin:0 0 20px}
+.foot form{display:flex;gap:10px;flex-wrap:wrap}
+.foot input{flex:1 1 220px;min-width:0;font:500 17px var(--display);padding:16px 22px;border-radius:999px;border:0;background:var(--cream);color:var(--cocoa)}
+.foot .btn{background:var(--yellow);color:var(--cocoa)}
+.foot h5{font-size:20px;margin:6px 0 14px;font-weight:700}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;opacity:.92}
+.foot .note{margin-top:10px;font-size:15px;min-height:1.4em;color:var(--yellow)}
+.foot .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:22px;border-top:1px solid rgba(255,246,234,.25);font-size:14px;opacity:.85}
+.foot .legal img{height:26px;width:auto}
+
+
+.toss{background:#FCF4E9;padding-bottom:0}
+.toss .head{padding-top:84px;padding-bottom:28px}
+.toss .menu-anim{display:block;width:100%;height:auto}
+.steps{background:var(--orange);color:var(--cream);padding-bottom:84px}
+.steps .head{padding-top:84px;padding-bottom:30px}
+.sgrid{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center;counter-reset:st}
+.sgrid li{counter-increment:st;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sgrid img{width:min(220px,70%);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.sgrid b{font-size:26px;font-weight:800;margin-top:10px}
+.sgrid b::before{content:counter(st) ". "}
+.sgrid span{font-size:17px;max-width:24ch}
+@media (max-width:700px){.sgrid{grid-template-columns:1fr}}
+.founders .head{padding-top:84px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:30px 0 20px}
+.fcard{background:var(--panel);border-radius:28px;padding:34px 24px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fcard .av{width:150px;aspect-ratio:1;border-radius:50%;background:var(--b);color:var(--cream);display:flex;align-items:center;justify-content:center;font:800 64px var(--display);margin-bottom:12px;overflow:hidden}
+.fcard .av img{width:100%;height:100%;object-fit:cover}
+.fcard b{font-size:24px}.fcard span{font-size:16px;opacity:.85}
+.fl-in{margin-top:12px;font-weight:700;background:var(--cocoa);color:var(--cream);text-decoration:none;padding:10px 22px;border-radius:999px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr}}
+/* unrolled-label poster (Rude Olive reference): flat front + back art laid out above the 3D pouch */
+.unroll{background:var(--c,#E0337E);color:var(--ink,#FFF6EA);text-align:center;padding:84px 0 0;overflow:hidden;transition:background .5s ease,color .5s ease}
+.unroll h2{font-weight:800;font-size:clamp(36px,6vw,76px);line-height:.95;letter-spacing:-.02em;margin:0 0 10px}
+.unroll .sub{font-size:18px;max-width:560px;margin:0 auto 22px}
+.unroll .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.unroll .tabs button{font:600 16px var(--display);padding:9px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.unroll .tabs button[aria-pressed="true"]{background:var(--ink,#FFF6EA);color:var(--c,#E0337E)}
+.unroll .sheet{position:relative;max-width:1040px;margin:0 auto;padding:0 0 0}
+.unroll .label{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 40px rgba(89,61,33,.28);clip-path:inset(0 50% 0 50%);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}
+.unroll.open .label{clip-path:inset(0 0 0 0)}
+.unroll .fold{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(89,61,33,.18)}
+.unroll .marks{display:flex;justify-content:space-around;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;opacity:.85}
+.unroll .pouch{position:relative;z-index:2;width:min(460px,78%);margin:-70px auto -6px;display:block;transform:translateY(60px);opacity:0;transition:transform .8s .5s cubic-bezier(.2,.9,.3,1.2),opacity .5s .5s}
+.unroll.open .pouch{transform:none;opacity:1}
+.unroll .floor{height:70px;background:var(--cream);border-top-left-radius:50% 60px;border-top-right-radius:50% 60px;margin-top:-50px;position:relative;z-index:1}
+.unroll .s{position:absolute;width:var(--w,64px);z-index:3;animation:bob 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav .wrap{grid-template-columns:auto 1fr}
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:420px}
+  .flavours{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo{grid-template-columns:1fr}
+  .foot .cols{grid-template-columns:1fr 1fr}
+  .foot .cols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:480px){
+  .nav .right a:not(.btn){display:none}
+  .hero-copy{padding:48px 20px}
+  .unroll .marks{font-size:11px}
+  .unroll .s{display:none}
+  .unroll .pouch{margin-top:-14px;width:70%}
+  .flavours{gap:14px}
+  .fl .meta b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="promo">Students: start with the $12 kit, then refills are $6.50 each</div>
+
+<header class="nav"><div class="wrap">
+  <ul><li><a href="#kit">The kit</a></li><li><a href="#flavours">Refills</a></li><li><a href="#how">How it works</a></li><li><a href="#menu">The menu</a></li></ul>
+  <img class="logo" src="a/plateful-logo-cocoa.svg" alt="Plateful">
+  <div class="right"><a href="#kit">Find a campus</a><a class="btn" href="#kit">Order</a></div>
+</div></header>
+
+<section class="hero" aria-label="Plateful meal kit">
+  <div class="hero-copy">
+    <span class="kicker">The Plateful kit · $12</span>
+    <h1>No kitchen? No problem.</h1>
+    <p>A warm, satisfying meal without a kitchen. Just add water, wait 5 minutes, and dig in.</p>
+    <div class="ctas"><a class="btn btn-cream btn-big" href="#kit">Get the kit · $12</a><a class="btn btn-line" href="#flavours">See the refills</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <video class="hero-vid" src="a/tub-trio.mp4?v=2" poster="a/tub-trio.jpg" autoplay muted loop playsinline></video>
+  </div>
+</section>
+
+<section id="founders" class="founders wrap" aria-labelledby="founders-h">
+  <div class="head"><h2 id="founders-h">Meet our founders.</h2><p>Three students who got tired of skipping dinner.</p></div>
+  <div class="fgrid">
+    <div class="fcard"><div class="av"><img src="a/founder-amanda-teal.jpg" alt="Amanda Yu"></div><b>Amanda Yu</b><a class="fl-in" href="https://www.linkedin.com/in/amanday3930/" target="_blank" rel="noopener">Connect</a></div>
+    <div class="fcard"><div class="av"><img src="a/founder-sam-yellow.jpg" alt="Sam Zhang"></div><b>Sam Zhang</b><a class="fl-in" href="mailto:yaoyang.zhang@cca.edu">Connect</a></div>
+    <div class="fcard"><div class="av"><img src="a/founder-willow.jpg" alt="Willow Munaba"></div><b>Willow Munaba</b><a class="fl-in" href="https://www.linkedin.com/in/willow-munaba-a8a898345/" target="_blank" rel="noopener">Connect</a></div>
+  </div>
+</section>
+
+<section id="kit" class="wrap duo">
+  <div class="offer">
+    <div class="pic kitpic"><video src="a/kit-unbox.mp4" poster="a/kit-unbox.jpg" autoplay muted loop playsinline aria-label="The Plateful starter kit box opens to show the tub and a Teriyaki Tofu Rice refill"></video><div class="badge">$12<small>full kit</small></div></div>
+    <h3>The kit</h3>
+    <p>The reusable self-heating tub and your first meal. Buy it once, then just refill.</p>
+    <a class="btn btn-cocoa" href="#kit">Get the kit</a>
+  </div>
+  <div class="offer">
+    <div class="pic refpic"><div class="deck4" id="deck4" role="img" aria-label="Four Plateful refill pouches slide in one after another and line up like a hand of cards">
+      <img src="a/tofu-front.png" alt="" style="--i:0"><img src="a/gochujang-front.png" alt="" style="--i:1"><img src="a/chipotle-front.png" alt="" style="--i:2"><img src="a/hamburg-front.png" alt="" style="--i:3">
+    </div><div class="badge">$6.50<small>each refill</small></div></div>
+    <h3>Refills</h3>
+    <p>A sealed meal tray, heating pack, sauce pouch and topping packet. Shelf-stable, no fridge needed.</p>
+    <a class="btn btn-cocoa" href="#flavours">Shop refills</a>
+  </div>
+</section>
+
+<section id="how" class="steps" aria-labelledby="how-h">
+  <div class="wrap head"><h2 id="how-h">Ready in 3 steps.</h2><p>No stove, no microwave. Just tap water.</p></div>
+  <ol class="wrap sgrid">
+    <li><img src="a/step1.png" alt=""><b>Add water</b><span>Pour tap water up to the fill line.</span></li>
+    <li><img src="a/step2.png" alt=""><b>Close the lid</b><span>The heating pack warms your meal. Wait 5 minutes.</span></li>
+    <li><img src="a/step3.png" alt=""><b>Dig in</b><span>When the steam stops, it's ready.</span></li>
+  </ol>
+</section>
+
+<section id="menu" class="toss" aria-labelledby="toss-h">
+  <div class="wrap head">
+    <h2 id="toss-h">Four meals. 30g+ protein each.</h2>
+    <p>Warm, flavorful and filling. Every meal follows the healthy plate: half vegetables, a quarter rice, a quarter protein.</p>
+  </div>
+  <img class="menu-anim" src="a/menu.webp" alt="The four Plateful meals in turn: Teriyaki Tofu Rice, Gochujang Beef Bowl, Chipotle Burrito Bowl and Hamburg Steak Bowl">
+</section>
+
+<section id="flavours" class="wrap">
+  <div class="head">
+    <h2>Pick your refill.</h2>
+    <p>Four meals · 30g+ protein · $6.50 each</p>
+  </div>
+  <div class="flavours" id="row"></div>
+</section>
+
+<section id="why" class="why">
+  <div class="wrap head">
+    <h2>Why Plateful?</h2>
+    <p>Late nights, long studio hours, and a dining hall that closes at 8pm. Plateful is a reusable, self-heating meal tub with shelf-stable refills, so you get a warm, nutritious meal without a kitchen.</p>
+    <div class="facts">
+      <div class="fact"><b>5 MIN</b><span>to a hot meal</span></div>
+      <div class="fact"><b>$6.50</b><span>per refill</span></div>
+      <div class="fact"><b>30g+</b><span>protein per meal</span></div>
+    </div>
+    <a class="btn btn-cocoa" href="#flavours" style="margin-top:22px">Find your meal</a>
+  </div>
+  <div class="lineup" aria-hidden="true">
+    <img src="a/tofu-front.png" alt=""><img src="a/gochujang-front.png" alt=""><img src="a/chipotle-front.png" alt=""><img src="a/hamburg-front.png" alt="">
+  </div>
+</section>
+
+
+
+
+<section class="quote" aria-label="What testers said">
+  <img class="s" src="a/star.png" alt="" style="left:6%;top:12%;--w:76px">
+  <img class="s" src="a/sparkle.png" alt="" style="left:20%;top:70%;--w:54px;--d:.6s">
+  <img class="s" src="a/heart.png" alt="" style="right:8%;top:16%;--w:66px;--d:1.1s">
+  <img class="s" src="a/daisy.png" alt="" style="right:16%;bottom:12%;--w:70px;--d:.3s">
+  <img class="s" src="a/swirl.png" alt="" style="left:3%;bottom:16%;--w:64px;--d:1.6s">
+  <img class="s" src="a/bolt.png" alt="" style="right:3%;top:52%;--w:48px;--d:.9s">
+  <img class="s" src="a/sun.png" alt="" style="left:38%;top:6%;--w:58px;--d:2s">
+  <div class="wrap">
+    <p class="say" id="say">“I love that it heats itself.”</p>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Get $2 off your first refill</h4>
+        <form id="signup"><label for="email" class="sr" style="position:absolute;left:-9999px">Email</label><input id="email" type="email" placeholder="Your email address" required><button class="btn" type="submit">Sign up</button></form>
+        <p class="note" id="note" aria-live="polite"></p>
+      </div>
+      <div><h5>Help</h5><ul><li><a href="#how">How it works</a></li><li>FAQ</li><li>Shipping &amp; returns</li><li>Track my order</li></ul></div>
+      <div><h5>Plateful</h5><ul><li>Our story</li><li>Refill plan</li><li>Campus partners</li><li>Instagram · TikTok</li></ul></div>
+    </div>
+    <div class="legal"><img src="a/plateful-logo-white.svg" alt="Plateful"><span>© 2026 Plateful Foods, Inc. · San Francisco, CA · Privacy · Terms · Accessibility</span></div>
+  </div>
+</footer>
+
+<script>
+const F=[
+ {k:'tofu',name:'Teriyaki Tofu Rice',p:31,c:'#7CCFC4',tile:'04-checker-orange-teal.svg'},
+ {k:'gochujang',name:'Gochujang Beef Bowl',p:36,c:'#E0337E',tile:'14-stripe3-teal-cream-magenta.svg'},
+ {k:'chipotle',name:'Chipotle Burrito Bowl',p:33,c:'#F17A25',tile:'16-dots-yellow-orange.svg'},
+ {k:'hamburg',name:'Hamburg Steak Bowl',p:38,c:'#593D21',tile:'15-checker-brown-yellow.svg'}];
+const row=document.getElementById('row');
+row.innerHTML=F.map((f,i)=>`<a class="fl" href="#kit" id="fl-${f.k}" style="--c:${f.c}">
+ <div class="stage">
+  <div class="plain"><img src="a/${f.k}-front.png" alt="${f.name} refill pouch, front"></div>
+  <div class="poster" aria-hidden="true"><div class="strip" style="background-image:url(a/${f.tile})"></div>
+   <div class="tag">${f.p}g<small>PROTEIN</small></div><img src="a/${f.k}-front.png" alt=""><div class="add">Add to box · $6.50</div></div>
+ </div>
+ <div class="meta">${f.p}g protein · 5 min<b>${f.name}</b></div></a>`).join('');
+
+// Auto tour: each card turns into its poster in turn, paused while the pointer is over the row.
+const cards=[...row.children];let t=0,hold=false;
+row.addEventListener('mouseenter',()=>{hold=true;cards.forEach(c=>c.classList.remove('on'))});
+row.addEventListener('mouseleave',()=>hold=false);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{if(hold)return;const vis=cards.filter(c=>!c.hidden);cards.forEach(c=>c.classList.remove('on'));if(vis.length)vis[t++%vis.length].classList.add('on');},2200);
+}
+
+
+// Quotes
+const Q=['“I love that it heats itself.”','“It was easy to figure out.”','“The heating pack is already in every meal kit.”'];
+const say=document.getElementById('say'),dots=document.getElementById('dots');let qi=0;
+function showQ(i){qi=i;say.style.opacity=0;setTimeout(()=>{say.textContent=Q[i];say.style.opacity=1},250);
+  [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));}
+Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.id='q'+i;b.setAttribute('aria-label','Quote '+(i+1));b.setAttribute('aria-current',i===0);b.onclick=()=>showQ(i);dots.appendChild(b)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>showQ((qi+1)%Q.length),4500);
+
+document.getElementById('signup').addEventListener('submit',e=>{e.preventDefault();document.getElementById('note').textContent='You’re in! Check your inbox for your $2 code.';});
+
+// Refill pack: four pouches deal in like cards when the card scrolls into view, and replay every 7 s.
+(()=>{const d=document.getElementById('deck4');if(!d)return;
+const play=()=>{d.classList.remove('go');void d.offsetWidth;d.classList.add('go')};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){d.classList.add('go');return}
+let t;new IntersectionObserver(es=>{if(es[0].isIntersecting){play();t=setInterval(play,7000)}else clearInterval(t)},{threshold:.4}).observe(d)})();
+</script>
